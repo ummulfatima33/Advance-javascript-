@@ -1,0 +1,78 @@
+ <!-- <!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h2>JavaScript Web Workers API</h2>
+<p> <output id="result"></output></p>
+<button onclick="startWorker()">Start Worker</button> 
+<button onclick="stopWorker()">Stop Worker</button>
+
+<script>
+var  w;
+
+function startWorker() {
+  if(typeof(Worker) !== "undefined") {
+    if(typeof(w) == "undefined") {
+    w = new Worker("ww.js");
+  }
+  w.onmessage = function(event) {
+    document.getElementById("result").innerHTML = event.data;
+  };
+}
+else{
+    document.getElementById("result").innerHTML = "sorry,your browser does not support";
+}
+}
+
+function stopWorker() { 
+  w.terminate();
+  w = undefined;
+}
+</script>
+
+</body>
+</html>  -->
+ 
+
+<!DOCTYPE html>
+<html>
+<body>
+
+<h2>JavaScript Web Workers API</h2>
+<p>Count numbers: <output id="result"></output></p>
+<button onclick="startWorker()">Start Worker</button> 
+<button onclick="stopWorker()">Stop Worker</button>
+
+<script>
+let w;
+
+function startWorker() {
+  if (typeof(w) == "undefined") {
+    w = new Worker("ww.js");
+
+    w.onmessage = function(event) {
+      document.getElementById("result").innerHTML = event.data;
+    };
+
+    w.onerror = function(error) {
+      console.error("Worker error: ", error);
+      stopWorker();
+    };
+  }
+}
+
+function stopWorker() { 
+  if (w) {
+    w.terminate();
+    w = undefined;
+  }
+}
+</script>
+
+</body>
+</html>
+

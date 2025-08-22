@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS CLASS</title>
+</head>
+<body>
+    <script>
+        class vegetables{
+            constructor(color,name,price,weight,taste) {
+                this.color = color;
+                this.name = name;
+                this.price = price;
+                this.weight = weight;
+                this.taste = taste; 
+
+                console.log(`This vegetable is ${this.name} its color is ${this.color}, Now this price ${this.price} & his taste ${this.taste} , is ${this.weight} weight`);
+            }
+            food(food_name){
+                console.log( `We are use cooking for making ${food_name}`)
+            }
+            get_price() {
+              console.log(`change price ${this.price}`)
+            }
+            get_color() {
+                console.log( ` change color in to ${this.color}` )
+            }
+
+
+            
+        }
+        potato = new  vegetables("brown","potato",100,"2KG","Sweet");
+        potato.food("FRIES");
+        potato.price = 400;
+        potato.get_price();
+        potato.color = "yellow";
+        potato.get_color();
+        
+        tomato = new vegetables("red","tomato",200,"3KG","Sour");
+        tomato.food("SOUP");
+        tomato.price = 150;
+        tomato.get_price();
+        tomato.color = "orange";
+        tomato.get_color();
+        </script>
+</body>
+</html>

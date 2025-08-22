@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inherit Class Method</title>
+</head>
+<body>
+    <!-- <script>
+        class staff{
+            constructor(name,salary,position) {
+                this.name = name;
+                this.salary = salary;
+                this.position = position;
+            }
+            info() {
+                return `teacher  salary is ${this.salary} , teaching subject ${this.subject}`;
+            }
+        }
+        class teacher extends staff{
+            constructor (name,salary,position,subject) {
+                super(name,salary,position);
+                this.subject = subject;
+            }
+            get_info(){
+                return `${this.info()} ,Teacher name ${this.name} and this is ${this.position}` 
+            }
+        }
+        
+        t1 = new teacher("Fatima","30,000", "teacher","Science");
+        t2 = new teacher("Arshia","40,000","principal","English");
+        t3 = new teacher("Khadija","70,000","teacher","Urdu");
+        t4 = new teacher("Hania","80,000","admin","Rechecker");
+        t5 = new teacher("Ummul","90,000","assistance","Drawing");
+
+
+        info = t1.get_info();
+        console.log(info);
+
+        info = t2.get_info();
+        console.log(info);
+
+        info = t3.get_info();
+        console.log(info);
+
+        info = t4.get_info();
+        console.log(info);
+
+        info = t5.get_info();
+        console.log(info);
+
+    </script>
+ -->
+
+<script>
+    class fruits {
+        constructor(name,color,taste) {
+         this.name = name;
+         this.color = color;
+         this.taste = taste;
+        }
+        info(){
+            return ` It is a  "${this.name}"`; 
+        }
+     }
+     class fruitsdishes extends fruits {
+        constructor(name,color,taste,food) {
+            super(name,color,taste,food);
+            this.food = food;
+        }
+        get_info(){
+                    return ` ${this.info()}    this fruit name is ${this.name}, ${this.name} color is ${this.color}, its taste is ${this.taste}  and  ${this.name} make this food   "${this.food}"`;
+        }
+     }
+      f1 = new fruitsdishes ("apple","red","sweet","milkshake");
+      f2 = new fruitsdishes ("grapefruit","orange","sour","juice");
+
+      info = f1.get_info();
+      console.log(info);
+      info = f2.get_info();
+      console.log(info);
+</script>
+    
+</body>
+</html>
